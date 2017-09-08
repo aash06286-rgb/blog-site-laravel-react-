@@ -2,11 +2,16 @@ import React from 'react'
 import PropTypes from 'prop-types'
 import { Route, Redirect } from 'react-router-dom'
 import { connect } from 'react-redux'
+import Layout from '../pages/Layout'
+import PrivateHeader from '../includes/navigation/PrivateHeader'
 
 const PrivateRoute = ({ component: Component, isAuthenticated, ...rest }) => {
   return <Route {...rest} render={props => (
     isAuthenticated ? (
-      <Component {...props}/>
+      <Layout>
+        <PrivateHeader />
+          <Component {...props}/>
+      </Layout>
     ) : (
       <Redirect to={{
         pathname: '/login',
